@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalBody = document.getElementById("modalBody");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
 
-  // 0. Lenis Smooth Scroll
+  // 0. Lenis Smooth Scroll + GSAP ScrollTrigger Sync
   let lenis = null;
   if (!prefersReducedMotion && typeof Lenis !== "undefined") {
     lenis = new Lenis({
@@ -193,6 +193,11 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       autoRaf: true
     });
+  }
+
+  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    gsap.registerPlugin(ScrollTrigger);
+    lenis?.on("scroll", ScrollTrigger.update);
   }
 
   // 1. Sticky Header Scroll Effect & Active Link Highlight
@@ -230,6 +235,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  let refreshPortfolioWordTrigger = () => {};
+
   // 3. Language Switcher (ID / EN)
   const applyLanguage = (lang) => {
     currentLang = lang;
@@ -248,6 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.classList.toggle("is-active", btn.dataset.lang === lang);
     });
     document.documentElement.lang = lang;
+    refreshPortfolioWordTrigger();
   };
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -320,6 +328,159 @@ document.addEventListener("DOMContentLoaded", () => {
     currentGlow = targetGlow;
     portfolioSection.style.setProperty("--glow-progress", currentGlow.toFixed(4));
     portfolioSection.classList.toggle("is-glow-active", currentGlow > 0.22);
+
+    // 4c. Portfolio GSAP + ScrollTrigger (Word-by-Word Title) & Motion (Card Entrance + Hover)
+    const headerCopy = portfolioSection.querySelector(".section-header-copy");
+    const portfolioEyebrow = portfolioSection.querySelector(".eyebrow-pill");
+    const portfolioHeading = portfolioSection.querySelector(".display-lg");
+    const portfolioGrid = portfolioSection.querySelector(".portfolio-grid");
+    const portfolioCards = [...portfolioSection.querySelectorAll(".project-card")];
+
+    let portfolioWordTween = null;
+    let portfolioEyebrowTween = null;
+
+    const splitWordsIntoSpans = (headingEl) => {
+      if (!headingEl) return [];
+      const rawText = (headingEl.textContent || "").trim().replace(/\s+/g, " ");
+      if (!rawText) return [];
+
+      headingEl.textContent = "";
+      const words = rawText.split(" ");
+      const items = [];
+
+      words.forEach((word, index) => {
+        const mask = document.createElement("span");
+        mask.className = "word-mask";
+
+        const item = document.createElement("span");
+        item.className = "word-item";
+        item.textContent = word;
+
+        mask.appendChild(item);
+        headingEl.appendChild(mask);
+        items.push(item);
+
+        if (index < words.length - 1) {
+          headingEl.appendChild(document.createTextNode(" "));
+        }
+      });
+
+      return items;
+    };
+
+    const setupPortfolioGsapTitle = () => {
+      if (!portfolioHeading || !headerCopy) return;
+
+      portfolioWordTween?.scrollTrigger?.kill();
+      portfolioWordTween?.kill();
+      portfolioEyebrowTween?.scrollTrigger?.kill();
+      portfolioEyebrowTween?.kill();
+
+      const wordItems = splitWordsIntoSpans(portfolioHeading);
+      if (prefersReducedMotion || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+        return;
+      }
+
+      if (portfolioEyebrow) {
+        portfolioEyebrowTween = gsap.fromTo(
+          portfolioEyebrow,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: headerCopy,
+              start: "top 86%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
+
+      if (wordItems.length > 0) {
+        portfolioWordTween = gsap.fromTo(
+          wordItems,
+          { yPercent: 115, opacity: 0, filter: "blur(6px)" },
+          {
+            yPercent: 0,
+            opacity: 1,
+            filter: "blur(0px)",
+            duration: 0.72,
+            stagger: 0.08,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: headerCopy,
+              start: "top 84%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
+    };
+
+    setupPortfolioGsapTitle();
+    refreshPortfolioWordTrigger = () => {
+      setupPortfolioGsapTitle();
+      if (typeof ScrollTrigger !== "undefined") {
+        ScrollTrigger.refresh();
+      }
+    };
+
+    if (!prefersReducedMotion && typeof Motion !== "undefined" && portfolioGrid && portfolioCards.length > 0) {
+      portfolioCards.forEach((card, idx) => {
+        Motion.animate(card, { opacity: 0, y: 38, scale: 0.96 }, { duration: 0 });
+
+        Motion.inView(
+          card,
+          () => {
+            Motion.animate(
+              card,
+              { opacity: 1, y: 0, scale: 1 },
+              {
+                duration: 0.72,
+                delay: (idx % 2) * 0.12,
+                ease: [0.22, 1, 0.36, 1]
+              }
+            );
+          },
+          { amount: 0.16 }
+        );
+      });
+
+      portfolioCards.forEach((card) => {
+        const iconBox = card.querySelector(".project-media-placeholder__icon");
+        const numBadge = card.querySelector(".project-card__number");
+
+        Motion.hover(card, () => {
+          Motion.animate(card, { y: -8, scale: 1.015 }, { type: "spring", stiffness: 320, damping: 24 });
+          if (iconBox) {
+            Motion.animate(iconBox, { y: -4, scale: 1.1 }, { type: "spring", stiffness: 360, damping: 22 });
+          }
+          if (numBadge) {
+            Motion.animate(numBadge, { y: -2, scale: 1.08 }, { type: "spring", stiffness: 360, damping: 22 });
+          }
+
+          return () => {
+            Motion.animate(card, { y: 0, scale: 1 }, { type: "spring", stiffness: 300, damping: 26 });
+            if (iconBox) {
+              Motion.animate(iconBox, { y: 0, scale: 1 }, { type: "spring", stiffness: 300, damping: 24 });
+            }
+            if (numBadge) {
+              Motion.animate(numBadge, { y: 0, scale: 1 }, { type: "spring", stiffness: 300, damping: 24 });
+            }
+          };
+        });
+
+        Motion.press(card, () => {
+          Motion.animate(card, { scale: 0.985 }, { duration: 0.12 });
+          return () => {
+            Motion.animate(card, { scale: 1.015 }, { type: "spring", stiffness: 340, damping: 22 });
+          };
+        });
+      });
+    }
   }
 
   const animateCounter = (el) => {

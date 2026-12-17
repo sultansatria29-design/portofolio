@@ -960,6 +960,19 @@ button {
   color: var(--ink-inverse);
 }
 
+.portfolio-section .display-lg .word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.portfolio-section .display-lg .word-item {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
 .section-header-row {
   display: flex;
   flex-wrap: wrap;
@@ -1012,8 +1025,8 @@ button {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  will-change: transform, opacity;
   transition:
-    transform 0.45s var(--ease-spring),
     box-shadow 0.45s ease,
     border-color 0.55s ease,
     background-color 0.55s ease;
@@ -1026,7 +1039,6 @@ button {
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
   box-shadow: var(--shadow-md);
 }
 
