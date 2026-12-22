@@ -9,6 +9,10 @@ create table if not exists public.site_settings (
 
 alter table public.site_settings enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant select on table public.site_settings to anon, authenticated;
+grant insert, update on table public.site_settings to authenticated;
+
 drop policy if exists "Public read site_settings" on public.site_settings;
 create policy "Public read site_settings"
   on public.site_settings
