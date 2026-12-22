@@ -6,6 +6,8 @@
 (() => {
   const OVERRIDE_KEY = "portfolio_site_content_override";
   const SESSION_KEY = "portfolio_admin_session";
+  const supabaseClient = window.createPortfolioSupabaseClient?.() || null;
+  const isSupabaseMode = Boolean(supabaseClient);
 
   let isLocalServer = false;
   let siteContent = null;
@@ -128,6 +130,13 @@
   };
 
   const detectEnvironment = async () => {
+    if (isSupabaseMode) {
+      modeBadge.textContent = "Mode Online Supabase (Realtime ke Semua Pengunjung)";
+      modeBadge.classList.add("is-local");
+      modeBadge.classList.remove("is-browser");
+      return;
+    }
+
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 1200);
@@ -149,6 +158,31 @@
   };
 
   const loadContent = async () => {
+    if (isSupabaseMode) {
+      const baseRes = await fetch("data/site-content.json", { cache: "no-store" });
+      if (!baseRes.ok) throw new Error("Gagal memuat data/site-content.json");
+      const baseJson = await baseRes.json();
+
+      try {
+        const cfg = window.SUPABASE_CONFIG;
+        const { data: row, error } = await supabaseClient
+          .from(cfg.table || "site_settings")
+          .select("content")
+          .eq("id", cfg.rowId || "main")
+          .maybeSingle();
+
+        if (!error && row?.content && typeof row.content === "object") {
+          siteContent = { ...baseJson, ...row.content, adminAuth: baseJson.adminAuth };
+          return;
+        }
+      } catch {
+        // Fallback to default JSON if table empty before first save
+      }
+
+      siteContent = baseJson;
+      return;
+    }
+
     if (!isLocalServer) {
       try {
         const overrideRaw = localStorage.getItem(OVERRIDE_KEY);
@@ -172,6 +206,26 @@
 
   const saveContent = async () => {
     if (!siteContent) return false;
+
+    if (isSupabaseMode) {
+      const cfg = window.SUPABASE_CONFIG;
+      const { adminAuth, ...publicPayload } = siteContent;
+      const { error } = await supabaseClient.from(cfg.table || "site_settings").upsert(
+        {
+          id: cfg.rowId || "main",
+          content: publicPayload,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: "id" }
+      );
+      if (error) {
+        throw new Error(`Supabase error: ${error.message}. Pastikan supabase-setup.sql sudah dijalankan.`);
+      }
+      localStorage.removeItem(OVERRIDE_KEY);
+      showToast("Tersimpan ke Supabase! Landing page langsung ter-update untuk semua orang.");
+      return true;
+    }
+
     if (isLocalServer) {
       const res = await fetch("/api/content", {
         method: "POST",
@@ -222,6 +276,32 @@
     });
 
   const uploadImage = async (file) => {
+    if (isSupabaseMode) {
+      const cfg = window.SUPABASE_CONFIG;
+      const bucket = cfg.bucket || "portfolio-media";
+      const extMatch = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const ext = extMatch || "png";
+      const baseSlug = file.name
+        .replace(/\.[^.]+$/, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40) || "media";
+      const objectPath = `uploads/${Date.now()}-${baseSlug}.${ext}`;
+
+      const { error: uploadErr } = await supabaseClient.storage
+        .from(bucket)
+        .upload(objectPath, file, { cacheControl: "3600", upsert: true });
+
+      if (uploadErr) {
+        throw new Error(`Upload Supabase gagal: ${uploadErr.message}`);
+      }
+
+      const { data: pubData } = supabaseClient.storage.from(bucket).getPublicUrl(objectPath);
+      showToast("Foto berhasil diupload ke Supabase Storage!");
+      return pubData.publicUrl;
+    }
+
     const rawDataUrl = await readFileAsDataUrl(file);
     if (isLocalServer) {
       const res = await fetch("/api/upload", {
@@ -1014,50 +1094,89 @@
     </div>
   `;
 
-  const renderAccountTab = () => `
-    <div class="panel-header">
-      <div>
-        <h2>Akun Login Admin &amp; Backup Data</h2>
-        <p>Ubah email atau password login tanpa verifikasi email, serta import/export file konten.</p>
-      </div>
-    </div>
+  const renderAccountTab = () => {
+    if (isSupabaseMode) {
+      return `
+        <div class="panel-header">
+          <div>
+            <h2>Akun Login Supabase &amp; Backup Data</h2>
+            <p>Ubah password akun admin Supabase langsung atau backup/import data JSON.</p>
+          </div>
+        </div>
 
-    <div class="card">
-      <div class="card-head"><h3>Ubah Email &amp; Password Login</h3></div>
-      <form id="changeAuthForm" class="grid-2">
-        <div class="field">
-          <label>Email Admin Baru</label>
-          <input id="newAdminEmail" type="email" required value="${escapeHtml(siteContent.adminAuth?.email || "admin@supriatna.id")}">
+        <div class="card">
+          <div class="card-head"><h3>Ubah Password Login Supabase</h3></div>
+          <form id="changeSupabasePassForm" class="grid-2">
+            <div class="field">
+              <label>Password Baru (minimal 6 karakter)</label>
+              <input id="newSbPass" type="password" minlength="6" required placeholder="Masukkan password baru">
+            </div>
+            <div class="field" style="align-self:end;">
+              <button type="submit" class="btn btn-primary">Perbarui Password</button>
+            </div>
+          </form>
         </div>
-        <div class="field">
-          <label>Password Saat Ini (wajib untuk konfirmasi)</label>
-          <input id="currentAdminPass" type="password" required placeholder="Masukkan password lama">
-        </div>
-        <div class="field">
-          <label>Password Baru (minimal 6 karakter)</label>
-          <input id="newAdminPass" type="password" minlength="6" placeholder="Kosongkan jika hanya ubah email">
-        </div>
-        <div class="field" style="align-self:end;">
-          <button type="submit" class="btn btn-primary">Perbarui Akun &amp; Simpan</button>
-        </div>
-      </form>
-    </div>
 
-    <div class="card">
-      <div class="card-head"><h3>Backup &amp; Sinkronisasi Vercel</h3></div>
-      <div class="notice-box">
-        <strong>Cara kerja Mode Praktis Tanpa Database:</strong><br>
-        1. Di <strong>localhost</strong> (<code>node server.js</code>), setiap kali menekan <strong>Simpan Perubahan</strong> atau mengupload foto, perubahan langsung tersimpan permanen ke file <code>data/site-content.json</code> dan folder <code>assets/uploads/</code>.<br>
-        2. Setelah selesai mengedit di laptop, cukup lakukan <strong>Commit &amp; Push</strong> di GitHub Desktop agar website live di <strong>Vercel</strong> langsung ter-update untuk semua pengunjung.<br>
-        3. Jika membuka <code>admin.html</code> langsung di link Vercel, perubahan disimpan sementara di browser (preview lokal) dan bisa di-download lewat tombol <strong>Export JSON</strong>.
+        <div class="card">
+          <div class="card-head"><h3>Status Koneksi Supabase &amp; Backup</h3></div>
+          <div class="notice-box">
+            <strong>Terhubung ke Supabase Online:</strong><br>
+            1. Setiap klik <strong>Simpan Perubahan</strong> langsung menyimpan ke tabel <code>site_settings</code> di Supabase dan seketika tampil di link Vercel untuk semua pengunjung.<br>
+            2. Setiap upload foto langsung disimpan ke Storage bucket <code>portfolio-media</code>.<br>
+            3. Gunakan tombol di bawah jika ingin download/restore backup <code>site-content.json</code>.
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-outline" id="importJsonBtn">Import site-content.json</button>
+            <button type="button" class="btn btn-outline" id="exportJsonBtnInline">Download site-content.json</button>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="panel-header">
+        <div>
+          <h2>Akun Login Admin &amp; Backup Data</h2>
+          <p>Ubah email atau password login tanpa verifikasi email, serta import/export file konten.</p>
+        </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <button type="button" class="btn btn-outline" id="importJsonBtn">Import site-content.json</button>
-        <button type="button" class="btn btn-outline" id="exportJsonBtnInline">Download site-content.json</button>
-        <button type="button" class="btn btn-danger-soft" id="clearOverrideBtn">Hapus Draft Preview Browser</button>
+
+      <div class="card">
+        <div class="card-head"><h3>Ubah Email &amp; Password Login</h3></div>
+        <form id="changeAuthForm" class="grid-2">
+          <div class="field">
+            <label>Email Admin Baru</label>
+            <input id="newAdminEmail" type="email" required value="${escapeHtml(siteContent.adminAuth?.email || "admin@supriatna.id")}">
+          </div>
+          <div class="field">
+            <label>Password Saat Ini (wajib untuk konfirmasi)</label>
+            <input id="currentAdminPass" type="password" required placeholder="Masukkan password lama">
+          </div>
+          <div class="field">
+            <label>Password Baru (minimal 6 karakter)</label>
+            <input id="newAdminPass" type="password" minlength="6" placeholder="Kosongkan jika hanya ubah email">
+          </div>
+          <div class="field" style="align-self:end;">
+            <button type="submit" class="btn btn-primary">Perbarui Akun &amp; Simpan</button>
+          </div>
+        </form>
       </div>
-    </div>
-  `;
+
+      <div class="card">
+        <div class="card-head"><h3>Backup &amp; Sinkronisasi Vercel</h3></div>
+        <div class="notice-box">
+          <strong>Catatan Mode Lokal/Browser:</strong><br>
+          Isi <code>anonKey</code> di <code>assets/js/supabase-config.js</code> untuk mengaktifkan Mode Online Supabase secara penuh.<br>
+          Saat belum memakai Supabase, perubahan di localhost tersimpan ke <code>data/site-content.json</code> untuk di-push ke GitHub.
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" class="btn btn-outline" id="importJsonBtn">Import site-content.json</button>
+          <button type="button" class="btn btn-outline" id="exportJsonBtnInline">Download site-content.json</button>
+          <button type="button" class="btn btn-danger-soft" id="clearOverrideBtn">Hapus Draft Preview Browser</button>
+        </div>
+      </div>
+    `;
+  };
 
   const renderActiveTab = () => {
     const renderers = {
@@ -1299,6 +1418,18 @@
     });
 
     // Account change form (no email verification)
+    document.getElementById("changeSupabasePassForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newPassword = document.getElementById("newSbPass").value;
+      const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+      if (error) {
+        showToast(`Gagal mengubah password: ${error.message}`, true);
+        return;
+      }
+      document.getElementById("newSbPass").value = "";
+      showToast("Password akun Supabase berhasil diperbarui!");
+    });
+
     document.getElementById("changeAuthForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("newAdminEmail").value.trim().toLowerCase();
@@ -1406,8 +1537,20 @@
     loginError.hidden = true;
     const email = loginEmail.value.trim().toLowerCase();
     const pass = loginPassword.value;
-    const passHash = await hashPassword(pass);
 
+    if (isSupabaseMode) {
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
+      if (error) {
+        loginError.textContent = `Login gagal: ${error.message}`;
+        loginError.hidden = false;
+        return;
+      }
+      await loadContent();
+      showDashboard();
+      return;
+    }
+
+    const passHash = await hashPassword(pass);
     const expectedEmail = (siteContent.adminAuth?.email || "").trim().toLowerCase();
     const expectedHash = siteContent.adminAuth?.passwordHash || "";
 
@@ -1427,7 +1570,10 @@
     showDashboard();
   });
 
-  logoutBtn?.addEventListener("click", () => {
+  logoutBtn?.addEventListener("click", async () => {
+    if (isSupabaseMode) {
+      await supabaseClient.auth.signOut();
+    }
     sessionStorage.removeItem(SESSION_KEY);
     localStorage.removeItem(SESSION_KEY);
     loginPassword.value = "";
@@ -1439,6 +1585,16 @@
     try {
       await detectEnvironment();
       await loadContent();
+
+      if (isSupabaseMode) {
+        const { data } = await supabaseClient.auth.getSession();
+        if (data?.session) {
+          showDashboard();
+        } else {
+          showLogin();
+        }
+        return;
+      }
 
       const savedToken = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
       if (savedToken && savedToken === siteContent.adminAuth?.passwordHash) {

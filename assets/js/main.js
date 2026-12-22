@@ -963,6 +963,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const loadSiteContent = async () => {
     try {
+      const sb = window.createPortfolioSupabaseClient?.();
+      if (sb && window.SUPABASE_CONFIG) {
+        const { data: row, error } = await sb
+          .from(window.SUPABASE_CONFIG.table || "site_settings")
+          .select("content")
+          .eq("id", window.SUPABASE_CONFIG.rowId || "main")
+          .maybeSingle();
+
+        if (!error && row?.content && typeof row.content === "object") {
+          applySiteContent(row.content);
+          return;
+        }
+      }
+    } catch {
+      // Fallback to local override / static JSON
+    }
+
+    try {
       const overrideRaw = localStorage.getItem(OVERRIDE_STORAGE_KEY);
       if (overrideRaw) {
         const parsedOverride = JSON.parse(overrideRaw);
