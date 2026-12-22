@@ -1,11 +1,28 @@
 /**
- * Portfon-Inspired Portfolio — Interactive Logic & Content Engine
+ * Portfon-Inspired Portfolio — Interactive Logic & Dynamic Content Engine
  */
 
 const ICONS = {
   arrowUpRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>`,
-  imageOff: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`
+  imageOff: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`,
+  plus: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
+  quoteChat: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
+  layers: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+  monitor: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`,
+  grid: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`,
+  briefcase: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>`
 };
+
+const PARTNER_FALLBACK_ICONS = [
+  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 22 12 12 22 2 12"></polygon></svg>`,
+  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>`,
+  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 3 21 20 3 20"></polygon></svg>`,
+  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="4"></rect></svg>`,
+  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z"></path></svg>`,
+  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>`
+];
+
+const OVERRIDE_STORAGE_KEY = "portfolio_site_content_override";
 
 const TRANSLATIONS = {
   id: {
@@ -27,40 +44,12 @@ const TRANSLATIONS = {
     "about.statement": "Seorang profesional di bidang program dan kemitraan dengan pengalaman lebih dari 12 tahun, mencakup lebih dari 8 tahun dalam program pemberdayaan UMKM di ekosistem badan usaha milik negara (BUMN) serta 5 tahun dalam operasional ritel dan industri makanan & minuman. Ia memiliki rekam jejak yang terbukti dalam mengelola program pengembangan UMKM berskala nasional, kemitraan lintas sektor (pemerintah, akademisi, komunitas, perusahaan rintisan, media), dan kepemimpinan operasional. Ia telah menerima berbagai penghargaan nasional atas kinerja dan dampak dari program-program yang dikelolanya. Memiliki keahlian dalam manajemen pemangku kepentingan, pelaksanaan program, dan pengawasan tim.",
     "about.body": "Berpengalaman memimpin program pemberdayaan UMKM berskala nasional di ekosistem BUMN, membangun kemitraan lintas sektor (pemerintah, akademisi, komunitas, startup, dan media), serta mengoptimalkan operasional bisnis ritel dan F&B.",
     "about.skillsTitle": "Strategi Program, Kemitraan & Dampak Nyata.",
-    "about.skill1": "Pemberdayaan UMKM",
-    "about.skill2": "Kemitraan Lintas Sektor",
-    "about.skill3": "Manajemen Pemangku Kepentingan",
-    "about.skill4": "Pelaksanaan Program",
-    "about.skill5": "Kepemimpinan Operasional",
-    "about.skill6": "Pengawasan Tim",
-    "about.stat1": "Peluncuran Produk",
-    "about.stat2": "Klien Kembali",
     "portfolio.eyebrow": "Portofolio Pilihan",
     "portfolio.title": "Proyek yang Memberikan Dampak Nyata",
-    "portfolio.filterAll": "Semua",
     "portfolio.noPhoto": "Foto belum tersedia",
     "portfolio.explore": "Lihat Studi Kasus",
     "services.eyebrow": "Layanan Utama",
     "services.title": "Solusi Strategis untuk Pertumbuhan Bisnis",
-    "services.s1Title": "Pemberdayaan & Pendampingan UMKM",
-    "services.s1Desc": "Perancangan dan eksekusi program pengembangan UMKM berskala nasional, pembinaan ekosistem BUMN, serta pendampingan pelaku usaha.",
-    "services.s1p1": "Program Nasional",
-    "services.s1p2": "Pendampingan UMKM",
-    "services.s1p3": "Kurasi & Inkubasi",
-    "services.s1p4": "Digitalisasi Usaha",
-    "services.s1p5": "Narasumber & Pelatihan",
-    "services.s2Title": "Kemitraan & Business Development",
-    "services.s2Desc": "Membangun kolaborasi strategis lintas sektor antara pemerintah, BUMN, akademisi, komunitas, startup, dan media untuk pertumbuhan bisnis digital.",
-    "services.s2p1": "Business Development",
-    "services.s2p2": "Kemitraan Lintas Sektor",
-    "services.s2p3": "Manajemen Stakeholder",
-    "services.s2p4": "Ekspansi Ekosistem",
-    "services.s3Title": "Konsultasi Bisnis & Operasional",
-    "services.s3Desc": "Optimalisasi operasional ritel dan industri makanan & minuman (F&B), tata kelola pelaksanaan program, serta pengawasan kinerja tim.",
-    "services.s3p1": "Konsultasi Bisnis",
-    "services.s3p2": "Operasional Ritel & F&B",
-    "services.s3p3": "Eksekusi Program",
-    "services.s3p4": "Pengawasan Tim",
     "partners.label": "Dipercaya Oleh Partner & Tim Inovatif Global",
     "impact.eyebrow": "Mari Berkolaborasi",
     "impact.title": "Mari Wujudkan Program & Pertumbuhan Bisnis yang Berdampak.",
@@ -72,17 +61,10 @@ const TRANSLATIONS = {
     "faq.eyebrow": "Pertanyaan Umum",
     "faq.title": "Ada pertanyaan sebelum bekerja sama?",
     "faq.subtitle": "Transparansi alur kerja sama, pemetaan pemangku kepentingan, hingga pendampingan berkelanjutan agar kolaborasi berjalan optimal.",
-    "faq.q1": "Program atau bentuk kerja sama apa saja yang dapat ditangani?",
-    "faq.a1": "Saya menangani perancangan dan pelaksanaan program pemberdayaan UMKM berskala nasional, pembinaan ekosistem BUMN, kemitraan lintas sektor (pemerintah, akademisi, komunitas, startup, dan media), serta konsultasi bisnis dan operasional ritel maupun F&B.",
-    "faq.q2": "Bagaimana alur pendampingan atau konsultasi bisnis berjalan?",
-    "faq.a2": "Kolaborasi dimulai dari pemetaan kebutuhan dan audit kondisi bisnis atau program saat ini, dilanjutkan penyusunan peta jalan strategis, koordinasi pemangku kepentingan, pelaksanaan di lapangan, hingga evaluasi dampak secara berkala.",
-    "faq.q3": "Apakah tersedia dukungan untuk seminar, pelatihan, atau narasumber UMKM?",
-    "faq.a3": "Ya. Saya terbuka untuk menjadi narasumber, mentor, maupun fasilitator pada seminar nasional, lokakarya kewirausahaan, program inkubasi UMKM, serta pelatihan kepemimpinan operasional dan pengembangan bisnis.",
-    "faq.q4": "Bagaimana mekanisme evaluasi dan pendampingan pasca-program?",
-    "faq.a4": "Setiap program dan sesi konsultasi dilengkapi laporan capaian terukur serta sesi tindak lanjut bersama tim atau mitra terkait guna memastikan keberlanjutan dampak jangka panjang.",
     "blog.eyebrow": "Artikel Terbaru",
     "blog.title": "Wawasan Strategi & Pemberdayaan Bisnis",
     "blog.empty": "Artikel belum tersedia.",
+    "blog.readMore": "Baca Selengkapnya",
     "footer.title": "Siap Memulai Sesuatu yang Hebat?",
     "footer.cta": "Diskusikan Proyek",
     "footer.copy": "© 2026 Supriatna S.Tr.Kom., M.M."
@@ -106,40 +88,12 @@ const TRANSLATIONS = {
     "about.statement": "A program and partnership professional with over 12 years of experience, including more than 8 years in MSME empowerment programs within the State-Owned Enterprise (BUMN) ecosystem and 5 years in retail and food & beverage operations. Proven track record in managing nationwide MSME development programs, cross-sector partnerships (government, academia, communities, startups, and media), and operational leadership. Recipient of multiple national awards for program performance and impact, with strong expertise in stakeholder management, program execution, and team supervision.",
     "about.body": "Experienced in leading nationwide MSME empowerment programs within the BUMN ecosystem, building cross-sector partnerships (government, academia, communities, startups, and media), and optimizing retail and F&B operations.",
     "about.skillsTitle": "Strategic Programs, Partnerships & Measurable Impact.",
-    "about.skill1": "MSME Empowerment",
-    "about.skill2": "Cross-Sector Partnerships",
-    "about.skill3": "Stakeholder Management",
-    "about.skill4": "Program Execution",
-    "about.skill5": "Operational Leadership",
-    "about.skill6": "Team Supervision",
-    "about.stat1": "Product Launches",
-    "about.stat2": "Returning Clients",
     "portfolio.eyebrow": "My Portfolio",
     "portfolio.title": "Projects That Delivered Real Impact",
-    "portfolio.filterAll": "All",
     "portfolio.noPhoto": "Photo not available yet",
     "portfolio.explore": "Explore Project",
     "services.eyebrow": "Core Services",
     "services.title": "Strategic Solutions for Business Growth",
-    "services.s1Title": "MSME Empowerment & Mentoring",
-    "services.s1Desc": "Designing and executing nationwide MSME development programs, BUMN ecosystem mentoring, and business scale-up initiatives.",
-    "services.s1p1": "National Programs",
-    "services.s1p2": "MSME Mentoring",
-    "services.s1p3": "Curation & Incubation",
-    "services.s1p4": "Business Digitalization",
-    "services.s1p5": "Speaker & Training",
-    "services.s2Title": "Partnerships & Business Development",
-    "services.s2Desc": "Building strategic cross-sector alliances across government, state-owned enterprises, academia, communities, startups, and media.",
-    "services.s2p1": "Business Development",
-    "services.s2p2": "Cross-Sector Alliances",
-    "services.s2p3": "Stakeholder Management",
-    "services.s2p4": "Ecosystem Expansion",
-    "services.s3Title": "Business Consulting & Operations",
-    "services.s3Desc": "Optimizing retail and food & beverage (F&B) business operations, program execution governance, and team performance supervision.",
-    "services.s3p1": "Business Consulting",
-    "services.s3p2": "Retail & F&B Operations",
-    "services.s3p3": "Program Execution",
-    "services.s3p4": "Team Supervision",
     "partners.label": "Trusted By Global Partners",
     "impact.eyebrow": "Let’s Collaborate",
     "impact.title": "Let’s Build Impactful Programs & Sustainable Growth.",
@@ -151,25 +105,27 @@ const TRANSLATIONS = {
     "faq.eyebrow": "FAQ Questions",
     "faq.title": "Got questions about working together?",
     "faq.subtitle": "Transparent collaboration workflow, stakeholder alignment, and continuous follow-up support.",
-    "faq.q1": "What types of programs or collaborations can you handle?",
-    "faq.a1": "I handle the design and execution of nationwide MSME empowerment programs, BUMN ecosystem mentoring, cross-sector partnerships (government, academia, communities, startups, and media), as well as retail and F&B business and operations consulting.",
-    "faq.q2": "How does the mentoring or business consulting workflow run?",
-    "faq.a2": "Collaboration begins with needs mapping and an operational audit, followed by strategic roadmap planning, stakeholder coordination, field execution, and periodic impact evaluation.",
-    "faq.q3": "Are you available as a speaker, trainer, or MSME mentor?",
-    "faq.a3": "Yes. I am available as a keynote speaker, mentor, and facilitator for national seminars, entrepreneurship workshops, MSME incubation programs, and operational leadership training.",
-    "faq.q4": "How do post-program evaluation and follow-up support work?",
-    "faq.a4": "Each program and consulting engagement includes measurable outcome reporting and structured follow-up sessions with your team or partners to ensure lasting long-term impact.",
     "blog.eyebrow": "Latest Articles",
     "blog.title": "Strategic & Business Empowerment Insights",
     "blog.empty": "Articles not available yet.",
+    "blog.readMore": "Read Article",
     "footer.title": "Ready To Start Something Great?",
     "footer.cta": "Get In Touch",
     "footer.copy": "© 2026 Supriatna S.Tr.Kom., M.M."
   }
 };
 
+const escapeHtml = (val) =>
+  String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 document.addEventListener("DOMContentLoaded", () => {
   let currentLang = "id";
+  let liveSiteContent = null;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const headerBar = document.getElementById("headerBar");
@@ -236,6 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   let refreshPortfolioWordTrigger = () => {};
+  let renderDynamicSectionsForLang = () => {};
 
   // 3. Language Switcher (ID / EN)
   const applyLanguage = (lang) => {
@@ -255,6 +212,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.classList.toggle("is-active", btn.dataset.lang === lang);
     });
     document.documentElement.lang = lang;
+    renderDynamicSectionsForLang();
     refreshPortfolioWordTrigger();
   };
 
@@ -279,6 +237,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 4b. Portfolio Scroll-Triggered Linear Blue Aura (Smooth Scrub + Lerp)
   const portfolioSection = document.getElementById("portfolio");
+  let setupPortfolioGsapTitle = () => {};
+  let bindPortfolioCardMotion = () => {};
+
   if (portfolioSection) {
     let currentGlow = 0;
     let targetGlow = 0;
@@ -333,8 +294,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const headerCopy = portfolioSection.querySelector(".section-header-copy");
     const portfolioEyebrow = portfolioSection.querySelector(".eyebrow-pill");
     const portfolioHeading = portfolioSection.querySelector(".display-lg");
-    const portfolioGrid = portfolioSection.querySelector(".portfolio-grid");
-    const portfolioCards = [...portfolioSection.querySelectorAll(".project-card")];
 
     let portfolioWordTween = null;
     let portfolioEyebrowTween = null;
@@ -368,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return items;
     };
 
-    const setupPortfolioGsapTitle = () => {
+    setupPortfolioGsapTitle = () => {
       if (!portfolioHeading || !headerCopy) return;
 
       portfolioWordTween?.scrollTrigger?.kill();
@@ -428,7 +387,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    if (!prefersReducedMotion && typeof Motion !== "undefined" && portfolioGrid && portfolioCards.length > 0) {
+    bindPortfolioCardMotion = () => {
+      const portfolioCards = [...portfolioSection.querySelectorAll(".project-card")];
+      if (prefersReducedMotion || typeof Motion === "undefined" || portfolioCards.length === 0) return;
+
       portfolioCards.forEach((card, idx) => {
         Motion.animate(card, { opacity: 0, y: 38, scale: 0.96 }, { duration: 0 });
 
@@ -447,9 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
           },
           { amount: 0.16 }
         );
-      });
 
-      portfolioCards.forEach((card) => {
         const iconBox = card.querySelector(".project-media-placeholder__icon");
         const numBadge = card.querySelector(".project-card__number");
 
@@ -480,11 +440,14 @@ document.addEventListener("DOMContentLoaded", () => {
           };
         });
       });
-    }
+    };
+
+    bindPortfolioCardMotion();
   }
 
   const animateCounter = (el) => {
     const target = parseFloat(el.dataset.target);
+    if (Number.isNaN(target)) return;
     const suffix = el.dataset.suffix || "";
     const decimals = parseInt(el.dataset.decimals || "0", 10);
     const duration = 1200;
@@ -515,32 +478,35 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-counter]").forEach((el) => counterObserver.observe(el));
 
   // 5. Testimonial Highlight Slider
-  const testiCards = [...document.querySelectorAll(".testimonial-card")];
   let activeTesti = 0;
-
   const updateTestiHighlight = (idx) => {
-    activeTesti = (idx + testiCards.length) % testiCards.length;
-    testiCards.forEach((c, i) => c.classList.toggle("is-highlighted", i === activeTesti));
+    const cards = [...document.querySelectorAll(".testimonial-card")];
+    if (cards.length === 0) return;
+    activeTesti = (idx + cards.length) % cards.length;
+    cards.forEach((c, i) => c.classList.toggle("is-highlighted", i === activeTesti));
   };
 
   document.getElementById("prevTesti")?.addEventListener("click", () => updateTestiHighlight(activeTesti - 1));
   document.getElementById("nextTesti")?.addEventListener("click", () => updateTestiHighlight(activeTesti + 1));
 
-  // 7. FAQ Accordion
-  const faqItems = document.querySelectorAll(".faq-item");
-  faqItems.forEach((item) => {
-    const trigger = item.querySelector(".faq-trigger");
-    trigger?.addEventListener("click", () => {
-      const wasOpen = item.classList.contains("is-open");
-      faqItems.forEach((other) => {
-        other.classList.remove("is-open");
-        other.querySelector(".faq-trigger")?.setAttribute("aria-expanded", "false");
-      });
-      if (!wasOpen) {
-        item.classList.add("is-open");
-        trigger.setAttribute("aria-expanded", "true");
-      }
+  // 7. FAQ Accordion (Event Delegation for Dynamic FAQs)
+  const faqListEl = document.querySelector(".faq-list");
+  faqListEl?.addEventListener("click", (e) => {
+    const trigger = e.target.closest(".faq-trigger");
+    if (!trigger) return;
+    const item = trigger.closest(".faq-item");
+    if (!item) return;
+
+    const allItems = faqListEl.querySelectorAll(".faq-item");
+    const wasOpen = item.classList.contains("is-open");
+    allItems.forEach((other) => {
+      other.classList.remove("is-open");
+      other.querySelector(".faq-trigger")?.setAttribute("aria-expanded", "false");
     });
+    if (!wasOpen) {
+      item.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+    }
   });
 
   // 8. Modal Engine (Projects, Articles, Contact Form)
@@ -566,6 +532,48 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) closeModal();
   });
+
+  const openProjectModal = (item) => {
+    const isId = currentLang === "id";
+    const title = (isId ? item.titleId : item.titleEn) || item.titleId || item.titleEn || `Proyek ${item.number || ""}`;
+    const cat = (isId ? item.categoryId : item.categoryEn) || item.categoryId || item.categoryEn || "";
+    const summary = (isId ? item.summaryId : item.summaryEn) || item.summaryId || item.summaryEn || "";
+
+    openModal(`
+      ${cat ? `<span class="eyebrow-pill">${escapeHtml(cat)}</span>` : ""}
+      <h2 class="display-md" style="margin-top:12px;">${escapeHtml(title)}</h2>
+      ${item.year ? `<p style="color:var(--ink-muted);font-size:14px;margin-top:4px;">${escapeHtml(item.year)}</p>` : ""}
+      ${
+        item.image
+          ? `<img class="modal-hero-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(title)}">`
+          : `<div class="modal-hero-placeholder">${ICONS.imageOff}<span>${escapeHtml(TRANSLATIONS[currentLang]["portfolio.noPhoto"])}</span></div>`
+      }
+      ${summary ? `<p style="color:var(--ink-secondary);line-height:1.75;">${escapeHtml(summary).replace(/\n/g, "<br>")}</p>` : ""}
+      ${
+        item.link
+          ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill--blue" style="margin-top:20px;"><span>${isId ? "Kunjungi Tautan Proyek" : "Visit Project Link"}</span><span class="btn-pill__icon" aria-hidden="true">${ICONS.arrowUpRight}</span></a>`
+          : ""
+      }
+    `);
+  };
+
+  const openArticleModal = (item) => {
+    const isId = currentLang === "id";
+    const title = (isId ? item.titleId : item.titleEn) || item.titleId || item.titleEn || "";
+    const badge = (isId ? item.badgeId : item.badgeEn) || item.badgeId || item.badgeEn || "";
+    const excerpt = (isId ? item.excerptId : item.excerptEn) || item.excerptId || item.excerptEn || "";
+    const content = (isId ? item.contentId : item.contentEn) || item.contentId || item.contentEn || excerpt;
+
+    openModal(`
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        ${badge ? `<span class="blog-badge">${escapeHtml(badge)}</span>` : ""}
+        ${item.date ? `<span style="font-size:13px;color:var(--ink-muted);">${escapeHtml(item.date)}</span>` : ""}
+      </div>
+      <h2 class="display-md" style="margin-top:14px;">${escapeHtml(title)}</h2>
+      ${item.image ? `<img class="modal-hero-img" src="${escapeHtml(item.image)}" alt="${escapeHtml(title)}">` : ""}
+      <div style="color:var(--ink-secondary);line-height:1.8;margin-top:14px;">${escapeHtml(content).replace(/\n/g, "<br><br>")}</div>
+    `);
+  };
 
   // Open Contact Modal
   const openContactModal = (presetTopic = "") => {
@@ -616,8 +624,8 @@ document.addEventListener("DOMContentLoaded", () => {
       form.hidden = true;
       successBox.hidden = false;
       successBox.innerHTML = isId
-        ? `<strong>Terima kasih, ${name}!</strong><br>Permintaan untuk <em>${scope}</em> telah diterima. Saya akan menghubungi Anda melalui email dalam 1x24 jam.`
-        : `<strong>Thank you, ${name}!</strong><br>Your inquiry for <em>${scope}</em> has been received. I will reach out via email within 24 hours.`;
+        ? `<strong>Terima kasih, ${escapeHtml(name)}!</strong><br>Permintaan untuk <em>${escapeHtml(scope)}</em> telah diterima. Saya akan menghubungi Anda melalui email dalam 1x24 jam.`
+        : `<strong>Thank you, ${escapeHtml(name)}!</strong><br>Your inquiry for <em>${escapeHtml(scope)}</em> has been received. I will reach out via email within 24 hours.`;
     });
   };
 
@@ -627,4 +635,355 @@ document.addEventListener("DOMContentLoaded", () => {
       openContactModal(btn.dataset.preset || "");
     });
   });
+
+  // 9. Dynamic Content Hydration from data/site-content.json (+ Browser Preview Override)
+  const renderDynamicSections = () => {
+    if (!liveSiteContent) return;
+    const isId = currentLang === "id";
+    const data = liveSiteContent;
+
+    // About Skills
+    const skillTagsEl = document.querySelector(".skill-tags");
+    if (skillTagsEl && Array.isArray(data.about?.skills)) {
+      skillTagsEl.innerHTML = data.about.skills
+        .map((skill) => {
+          const text = typeof skill === "string" ? skill : (isId ? skill.id : skill.en) || skill.id || skill.en || "";
+          return `<span class="skill-tag">${escapeHtml(text)}</span>`;
+        })
+        .join("");
+    }
+
+    // Portfolio Cards
+    const portfolioGrid = document.querySelector(".portfolio-grid");
+    if (portfolioGrid && Array.isArray(data.portfolio?.items)) {
+      const noPhotoText = TRANSLATIONS[currentLang]["portfolio.noPhoto"] || "Foto belum tersedia";
+      const exploreText = TRANSLATIONS[currentLang]["portfolio.explore"] || "Lihat Studi Kasus";
+
+      portfolioGrid.innerHTML = data.portfolio.items
+        .map((item, idx) => {
+          const num = item.number || String(idx + 1).padStart(2, "0");
+          const title = (isId ? item.titleId : item.titleEn) || item.titleId || item.titleEn || "";
+          const cat = (isId ? item.categoryId : item.categoryEn) || item.categoryId || item.categoryEn || "";
+          const summary = (isId ? item.summaryId : item.summaryEn) || item.summaryId || item.summaryEn || "";
+          const hasBody = Boolean(title || cat || summary);
+          const clickable = Boolean(hasBody || item.image || item.link);
+
+          return `
+            <article class="project-card${clickable ? " project-card--interactive" : ""}" data-project-idx="${idx}">
+              <div class="project-card__media">
+                <span class="project-card__number">${escapeHtml(num)}</span>
+                ${
+                  item.image
+                    ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(title || `Portofolio ${num}`)}" loading="lazy">`
+                    : `<div class="project-media-placeholder">
+                        <div class="project-media-placeholder__icon" aria-hidden="true">${ICONS.imageOff}</div>
+                        <span>${escapeHtml(noPhotoText)}</span>
+                      </div>`
+                }
+              </div>
+              ${
+                hasBody
+                  ? `<div class="project-card__body">
+                      ${
+                        cat || item.year
+                          ? `<div class="project-card__meta">
+                              <span class="project-card__category">${escapeHtml(cat)}</span>
+                              ${item.year ? `<span class="project-card__year">${escapeHtml(item.year)}</span>` : ""}
+                            </div>`
+                          : ""
+                      }
+                      ${title ? `<h3 class="project-card__title">${escapeHtml(title)}</h3>` : ""}
+                      ${summary ? `<p class="project-card__summary">${escapeHtml(summary)}</p>` : ""}
+                      ${
+                        clickable
+                          ? `<span class="blog-read-more" style="margin-top:auto;padding-top:14px;">${escapeHtml(exploreText)} ${ICONS.arrowUpRight}</span>`
+                          : ""
+                      }
+                    </div>`
+                  : ""
+              }
+            </article>
+          `;
+        })
+        .join("");
+
+      portfolioGrid.querySelectorAll(".project-card--interactive").forEach((card) => {
+        card.addEventListener("click", () => {
+          const item = data.portfolio.items[Number(card.dataset.projectIdx)];
+          if (item) openProjectModal(item);
+        });
+      });
+
+      bindPortfolioCardMotion();
+    }
+
+    // Services
+    const servicesGrid = document.querySelector(".services-grid");
+    if (servicesGrid && Array.isArray(data.services?.items)) {
+      servicesGrid.innerHTML = data.services.items
+        .map((svc) => {
+          const iconSvg = ICONS[svc.icon] || ICONS.layers;
+          const title = (isId ? svc.titleId : svc.titleEn) || svc.titleId || svc.titleEn || "";
+          const desc = (isId ? svc.descId : svc.descEn) || svc.descId || svc.descEn || "";
+          const pills = (isId ? svc.pillsId : svc.pillsEn) || svc.pillsId || svc.pillsEn || [];
+
+          return `
+            <div class="service-card reveal is-visible">
+              <div class="service-card__icon" aria-hidden="true">${iconSvg}</div>
+              <h3>${escapeHtml(title)}</h3>
+              <p>${escapeHtml(desc)}</p>
+              <div class="service-pills">
+                ${pills.map((p) => `<span class="service-pill">${escapeHtml(p)}</span>`).join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // Partners Marquee
+    const partnersTrack = document.querySelector(".partners-track");
+    if (partnersTrack && Array.isArray(data.partners?.items) && data.partners.items.length > 0) {
+      const renderPartnersSet = () =>
+        data.partners.items
+          .map((p, i) => {
+            const icon = p.logo
+              ? `<img class="partner-badge__logo" src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.name || "Partner")}">`
+              : PARTNER_FALLBACK_ICONS[i % PARTNER_FALLBACK_ICONS.length];
+            const label = p.name ? escapeHtml(p.name) : "";
+            return `<span class="partner-badge">${icon}${label}</span>`;
+          })
+          .join("");
+
+      partnersTrack.innerHTML = renderPartnersSet() + renderPartnersSet();
+    }
+
+    // Testimonials
+    const testimonialTrack = document.querySelector(".testimonial-track");
+    if (testimonialTrack && Array.isArray(data.testimonials?.items)) {
+      const emptyTestiText = TRANSLATIONS[currentLang]["testi.empty"] || "Testimoni belum tersedia.";
+      testimonialTrack.innerHTML = data.testimonials.items
+        .map((t, idx) => {
+          const quote = (isId ? t.quoteId : t.quoteEn) || t.quoteId || t.quoteEn || "";
+          const hasQuote = Boolean(quote.trim());
+          const name = t.authorName || "-";
+          const role = t.authorRole || "-";
+          const initials =
+            name && name !== "-"
+              ? name
+                  .split(/\s+/)
+                  .slice(0, 2)
+                  .map((w) => w[0]?.toUpperCase() || "")
+                  .join("")
+              : "-";
+
+          return `
+            <article class="testimonial-card${idx === activeTesti ? " is-highlighted" : ""}">
+              <div>
+                <div class="testimonial-empty-icon" aria-hidden="true">${ICONS.quoteChat}</div>
+                <p class="testimonial-quote${hasQuote ? "" : " testimonial-quote--empty"}">
+                  ${escapeHtml(hasQuote ? quote : emptyTestiText)}
+                </p>
+              </div>
+              <div class="testimonial-author">
+                <div class="author-avatar${t.avatar || (name && name !== "-") ? "" : " author-avatar--empty"}">
+                  ${t.avatar ? `<img src="${escapeHtml(t.avatar)}" alt="${escapeHtml(name)}">` : escapeHtml(initials)}
+                </div>
+                <div>
+                  <div class="author-name">${escapeHtml(name)}</div>
+                  <div class="author-role">${escapeHtml(role)}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // FAQs
+    if (faqListEl && Array.isArray(data.faqs?.items)) {
+      faqListEl.innerHTML = data.faqs.items
+        .map((faq, idx) => {
+          const q = (isId ? faq.qId : faq.qEn) || faq.qId || faq.qEn || "";
+          const a = (isId ? faq.aId : faq.aEn) || faq.aId || faq.aEn || "";
+          const isOpen = idx === 0;
+          return `
+            <div class="faq-item${isOpen ? " is-open" : ""}">
+              <button type="button" class="faq-trigger" aria-expanded="${isOpen ? "true" : "false"}">
+                <span>${escapeHtml(q)}</span>
+                <span class="faq-icon" aria-hidden="true">${ICONS.plus}</span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel__inner">
+                  <p class="faq-answer">${escapeHtml(a)}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // Articles / Blog
+    const blogGrid = document.querySelector(".blog-grid");
+    if (blogGrid && Array.isArray(data.articles?.items)) {
+      const noPhotoText = TRANSLATIONS[currentLang]["portfolio.noPhoto"] || "Foto belum tersedia";
+      const emptyBlogText = TRANSLATIONS[currentLang]["blog.empty"] || "Artikel belum tersedia.";
+      const readMoreText = TRANSLATIONS[currentLang]["blog.readMore"] || "Baca Selengkapnya";
+
+      blogGrid.innerHTML = data.articles.items
+        .map((art, idx) => {
+          const title = (isId ? art.titleId : art.titleEn) || art.titleId || art.titleEn || "-";
+          const excerpt = (isId ? art.excerptId : art.excerptEn) || art.excerptId || art.excerptEn || "";
+          const badge = (isId ? art.badgeId : art.badgeEn) || art.badgeId || art.badgeEn || "";
+          const isFilled = Boolean((title && title !== "-") || excerpt || art.contentId || art.contentEn);
+
+          return `
+            <article class="blog-card reveal is-visible" ${isFilled ? `style="cursor:pointer;" data-article-idx="${idx}"` : ""}>
+              <div class="blog-card__thumb">
+                ${
+                  art.image
+                    ? `<img src="${escapeHtml(art.image)}" alt="${escapeHtml(title)}" loading="lazy">`
+                    : `<div class="project-media-placeholder">
+                        <div class="project-media-placeholder__icon" aria-hidden="true">${ICONS.imageOff}</div>
+                        <span>${escapeHtml(noPhotoText)}</span>
+                      </div>`
+                }
+              </div>
+              <div class="blog-card__body">
+                ${
+                  badge || art.date
+                    ? `<div class="blog-card__top">
+                        ${badge ? `<span class="blog-badge">${escapeHtml(badge)}</span>` : "<span></span>"}
+                        ${art.date ? `<span style="font-size:12px;color:var(--ink-muted);">${escapeHtml(art.date)}</span>` : ""}
+                      </div>`
+                    : ""
+                }
+                <h3 class="blog-card__title" ${!isFilled ? 'style="color:var(--ink-muted);"' : ""}>${escapeHtml(title)}</h3>
+                <p class="blog-card__excerpt">${escapeHtml(excerpt || emptyBlogText)}</p>
+                ${
+                  isFilled
+                    ? `<span class="blog-read-more">${escapeHtml(readMoreText)} ${ICONS.arrowUpRight}</span>`
+                    : ""
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      blogGrid.querySelectorAll("[data-article-idx]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const item = data.articles.items[Number(card.dataset.articleIdx)];
+          if (item) openArticleModal(item);
+        });
+      });
+    }
+  };
+
+  const applySiteContent = (data) => {
+    if (!data || typeof data !== "object") return;
+    liveSiteContent = data;
+
+    // Merge bilingual translation dictionaries
+    if (data.translations?.id) Object.assign(TRANSLATIONS.id, data.translations.id);
+    if (data.translations?.en) Object.assign(TRANSLATIONS.en, data.translations.en);
+
+    // Brand identity
+    if (data.brand) {
+      if (data.brand.pageTitle) document.title = data.brand.pageTitle;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && data.brand.metaDescription) metaDesc.setAttribute("content", data.brand.metaDescription);
+
+      const markEl = document.querySelector(".brand-mark");
+      if (markEl && data.brand.mark) markEl.textContent = data.brand.mark;
+
+      const brandNameEl = document.querySelector(".brand-logo span:last-child");
+      if (brandNameEl && data.brand.name) brandNameEl.textContent = data.brand.name;
+
+      const footerEmailEl = document.querySelector(".footer-bottom span:last-child");
+      if (footerEmailEl && data.brand.email) footerEmailEl.textContent = data.brand.email;
+    }
+
+    // Hero assets & metrics
+    if (data.hero) {
+      const backdropWordEl = document.querySelector(".hero-backdrop-word");
+      if (backdropWordEl && data.hero.backdropWord) backdropWordEl.textContent = data.hero.backdropWord;
+
+      const heroImgEl = document.querySelector(".hero-arch-wrap img");
+      if (heroImgEl && data.hero.photo) heroImgEl.src = data.hero.photo;
+
+      const heroStatValues = document.querySelectorAll(".hero-glass-stat__value");
+      if (heroStatValues[0] && data.hero.statYearsValue !== undefined) {
+        const val = String(data.hero.statYearsValue);
+        const suffix = data.hero.statYearsSuffix ?? "+";
+        const numeric = parseFloat(val);
+        if (!Number.isNaN(numeric)) {
+          heroStatValues[0].dataset.target = String(numeric);
+          heroStatValues[0].dataset.suffix = suffix;
+          heroStatValues[0].textContent = `${numeric}${suffix}`;
+        } else {
+          heroStatValues[0].removeAttribute("data-counter");
+          heroStatValues[0].textContent = val || "-";
+        }
+      }
+      if (heroStatValues[1] && data.hero.statPartnersValue !== undefined) {
+        heroStatValues[1].textContent = data.hero.statPartnersValue || "-";
+      }
+    }
+
+    // About assets & metrics
+    if (data.about) {
+      const aboutImgEl = document.querySelector(".about-photo-box img");
+      if (aboutImgEl && data.about.photo) aboutImgEl.src = data.about.photo;
+
+      const miniStatValues = document.querySelectorAll(".about-mini-stats .mini-stat-box__value");
+      if (miniStatValues[0] && data.about.statProjectsValue !== undefined) {
+        miniStatValues[0].textContent = data.about.statProjectsValue || "-";
+      }
+      if (miniStatValues[1] && data.about.statRatingValue !== undefined) {
+        const ratingSpan = miniStatValues[1].querySelector("span:first-child");
+        if (ratingSpan) ratingSpan.textContent = data.about.statRatingValue || "-";
+      }
+    }
+
+    // Social links
+    if (data.socials) {
+      const li = document.querySelector('.social-links a[aria-label="LinkedIn"]');
+      const wa = document.querySelector('.social-links a[aria-label="WhatsApp"]');
+      const ig = document.querySelector('.social-links a[aria-label="Instagram"]');
+      if (li && data.socials.linkedin) li.href = data.socials.linkedin;
+      if (wa && data.socials.whatsapp) wa.href = data.socials.whatsapp;
+      if (ig && data.socials.instagram) ig.href = data.socials.instagram;
+    }
+
+    renderDynamicSectionsForLang = renderDynamicSections;
+    applyLanguage(currentLang);
+  };
+
+  const loadSiteContent = async () => {
+    try {
+      const overrideRaw = localStorage.getItem(OVERRIDE_STORAGE_KEY);
+      if (overrideRaw) {
+        const parsedOverride = JSON.parse(overrideRaw);
+        if (parsedOverride && typeof parsedOverride === "object") {
+          applySiteContent(parsedOverride);
+          return;
+        }
+      }
+    } catch {
+      // Ignore malformed localStorage override
+    }
+
+    try {
+      const res = await fetch("data/site-content.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const json = await res.json();
+      applySiteContent(json);
+    } catch {
+      // Fallback to built-in HTML/TRANSLATIONS when opened without server
+    }
+  };
+
+  loadSiteContent();
 });

@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "adminAuth": {
+    "email": "admin@supriatna.id",
+    "passwordHash": "3b88b486f020bf8b068965aee8e53bf141a0108b4effdb2fc67893b1eefd2d0d"
+  },
+  "brand": {
+    "mark": "S",
+    "name": "Supriatna S.Tr.Kom., M.M",
+    "email": "hello@supriatna.id",
+    "pageTitle": "Supriatna S.Tr.Kom., M.M — Business Consultant & Design Portfolio",
+    "metaDescription": "Portofolio konsultasi bisnis, pemberdayaan UMKM, dan kemitraan strategis lintas sektor oleh Supriatna S.Tr.Kom., M.M."
+  },
+  "hero": {
+    "backdropWord": "BUSINESS CONSULTANT",
+    "photo": "assets/images/hero-profile.png",
+    "statYearsValue": "12",
+    "statYearsSuffix": "+",
+    "statPartnersValue": "-"
+  },
+  "about": {
+    "photo": "assets/images/about-profile.jpg",
+    "statProjectsValue": "-",
+    "statRatingValue": "-",
+    "skills": [
+      {
+        "id": "Pemberdayaan UMKM",
+        "en": "MSME Empowerment"
+      },
+      {
+        "id": "Kemitraan Lintas Sektor",
+        "en": "Cross-Sector Partnerships"
+      },
+      {
+        "id": "Manajemen Pemangku Kepentingan",
+        "en": "Stakeholder Management"
+      },
+      {
+        "id": "Pelaksanaan Program",
+        "en": "Program Execution"
+      },
+      {
+        "id": "Kepemimpinan Operasional",
+        "en": "Operational Leadership"
+      },
+      {
+        "id": "Pengawasan Tim",
+        "en": "Team Supervision"
+      }
+    ]
+  },
+  "portfolio": {
+    "items": [
+      {
+        "number": "01",
+        "image": "",
+        "categoryId": "",
+        "categoryEn": "",
+        "titleId": "",
+        "titleEn": "",
+        "summaryId": "",
+        "summaryEn": "",
+        "year": "",
+        "link": ""
+      },
+      {
+        "number": "02",
+        "image": "",
+        "categoryId": "",
+        "categoryEn": "",
+        "titleId": "",
+        "titleEn": "",
+        "summaryId": "",
+        "summaryEn": "",
+        "year": "",
+        "link": ""
+      },
+      {
+        "number": "03",
+        "image": "",
+        "categoryId": "",
+        "categoryEn": "",
+        "titleId": "",
+        "titleEn": "",
+        "summaryId": "",
+        "summaryEn": "",
+        "year": "",
+        "link": ""
+      },
+      {
+        "number": "04",
+        "image": "",
+        "categoryId": "",
+        "categoryEn": "",
+        "titleId": "",
+        "titleEn": "",
+        "summaryId": "",
+        "summaryEn": "",
+        "year": "",
+        "link": ""
+      }
+    ]
+  },
+  "services": {
+    "items": [
+      {
+        "icon": "layers",
+        "titleId": "Pemberdayaan & Pendampingan UMKM",
+        "titleEn": "MSME Empowerment & Mentoring",
+        "descId": "Perancangan dan eksekusi program pengembangan UMKM berskala nasional, pembinaan ekosistem BUMN, serta pendampingan pelaku usaha.",
+        "descEn": "Designing and executing nationwide MSME development programs, BUMN ecosystem mentoring, and business scale-up initiatives.",
+        "pillsId": [
+          "Program Nasional",
+          "Pendampingan UMKM",
+          "Kurasi & Inkubasi",
+          "Digitalisasi Usaha",
+          "Narasumber & Pelatihan"
+        ],
+        "pillsEn": [
+          "National Programs",
+          "MSME Mentoring",
+          "Curation & Incubation",
+          "Business Digitalization",
+          "Speaker & Training"
+        ]
+      },
+      {
+        "icon": "monitor",
+        "titleId": "Kemitraan & Business Development",
+        "titleEn": "Partnerships & Business Development",
+        "descId": "Membangun kolaborasi strategis lintas sektor antara pemerintah, BUMN, akademisi, komunitas, startup, dan media untuk pertumbuhan bisnis digital.",
+        "descEn": "Building strategic cross-sector alliances across government, state-owned enterprises, academia, communities, startups, and media.",
+        "pillsId": [
+          "Business Development",
+          "Kemitraan Lintas Sektor",
+          "Manajemen Stakeholder",
+          "Ekspansi Ekosistem"
+        ],
+        "pillsEn": [
+          "Business Development",
+          "Cross-Sector Alliances",
+          "Stakeholder Management",
+          "Ecosystem Expansion"
+        ]
+      },
+      {
+        "icon": "grid",
+        "titleId": "Konsultasi Bisnis & Operasional",
+        "titleEn": "Business Consulting & Operations",
+        "descId": "Optimalisasi operasional ritel dan industri makanan & minuman (F&B), tata kelola pelaksanaan program, serta pengawasan kinerja tim.",
+        "descEn": "Optimizing retail and food & beverage (F&B) business operations, program execution governance, and team performance supervision.",
+        "pillsId": [
+          "Konsultasi Bisnis",
+          "Operasional Ritel & F&B",
+          "Eksekusi Program",
+          "Pengawasan Tim"
+        ],
+        "pillsEn": [
+          "Business Consulting",
+          "Retail & F&B Operations",
+          "Program Execution",
+          "Team Supervision"
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "items": [
+      {
+        "name": "Logo",
+        "logo": ""
+      },
+      {
+        "name": "Logo",
+        "logo": ""
+      },
+      {
+        "name": "Logo",
+        "logo": ""
+      },
+      {
+        "name": "Logo",
+        "logo": ""
+      },
+      {
+        "name": "Logo",
+        "logo": ""
+      },
+      {
+        "name": "Logo",
+        "logo": ""
+      }
+    ]
+  },
+  "testimonials": {
+    "items": [
+      {
+        "quoteId": "",
+        "quoteEn": "",
+        "authorName": "-",
+        "authorRole": "-",
+        "avatar": ""
+      },
+      {
+        "quoteId": "",
+        "quoteEn": "",
+        "authorName": "-",
+        "authorRole": "-",
+        "avatar": ""
+      },
+      {
+        "quoteId": "",
+        "quoteEn": "",
+        "authorName": "-",
+        "authorRole": "-",
+        "avatar": ""
+      }
+    ]
+  },
+  "faqs": {
+    "items": [
+      {
+        "qId": "Program atau bentuk kerja sama apa saja yang dapat ditangani?",
+        "qEn": "What types of programs or collaborations can you handle?",
+        "aId": "Saya menangani perancangan dan pelaksanaan program pemberdayaan UMKM berskala nasional, pembinaan ekosistem BUMN, kemitraan lintas sektor (pemerintah, akademisi, komunitas, startup, dan media), serta konsultasi bisnis dan operasional ritel maupun F&B.",
+        "aEn": "I handle the design and execution of nationwide MSME empowerment programs, BUMN ecosystem mentoring, cross-sector partnerships (government, academia, communities, startups, and media), as well as retail and F&B business and operations consulting."
+      },
+      {
+        "qId": "Bagaimana alur pendampingan atau konsultasi bisnis berjalan?",
+        "qEn": "How does the mentoring or business consulting workflow run?",
+        "aId": "Kolaborasi dimulai dari pemetaan kebutuhan dan audit kondisi bisnis atau program saat ini, dilanjutkan penyusunan peta jalan strategis, koordinasi pemangku kepentingan, pelaksanaan di lapangan, hingga evaluasi dampak secara berkala.",
+        "aEn": "Collaboration begins with needs mapping and an operational audit, followed by strategic roadmap planning, stakeholder coordination, field execution, and periodic impact evaluation."
+      },
+      {
+        "qId": "Apakah tersedia dukungan untuk seminar, pelatihan, atau narasumber UMKM?",
+        "qEn": "Are you available as a speaker, trainer, or MSME mentor?",
+        "aId": "Ya. Saya terbuka untuk menjadi narasumber, mentor, maupun fasilitator pada seminar nasional, lokakarya kewirausahaan, program inkubasi UMKM, serta pelatihan kepemimpinan operasional dan pengembangan bisnis.",
+        "aEn": "Yes. I am available as a keynote speaker, mentor, and facilitator for national seminars, entrepreneurship workshops, MSME incubation programs, and operational leadership training."
+      },
+      {
+        "qId": "Bagaimana mekanisme evaluasi dan pendampingan pasca-program?",
+        "qEn": "How do post-program evaluation and follow-up support work?",
+        "aId": "Setiap program dan sesi konsultasi dilengkapi laporan capaian terukur serta sesi tindak lanjut bersama tim atau mitra terkait guna memastikan keberlanjutan dampak jangka panjang.",
+        "aEn": "Each program and consulting engagement includes measurable outcome reporting and structured follow-up sessions with your team or partners to ensure lasting long-term impact."
+      }
+    ]
+  },
+  "articles": {
+    "items": [
+      {
+        "image": "",
+        "badgeId": "",
+        "badgeEn": "",
+        "date": "",
+        "titleId": "-",
+        "titleEn": "-",
+        "excerptId": "",
+        "excerptEn": "",
+        "contentId": "",
+        "contentEn": ""
+      },
+      {
+        "image": "",
+        "badgeId": "",
+        "badgeEn": "",
+        "date": "",
+        "titleId": "-",
+        "titleEn": "-",
+        "excerptId": "",
+        "excerptEn": "",
+        "contentId": "",
+        "contentEn": ""
+      },
+      {
+        "image": "",
+        "badgeId": "",
+        "badgeEn": "",
+        "date": "",
+        "titleId": "-",
+        "titleEn": "-",
+        "excerptId": "",
+        "excerptEn": "",
+        "contentId": "",
+        "contentEn": ""
+      }
+    ]
+  },
+  "socials": {
+    "linkedin": "https://www.linkedin.com/in/supriatna/",
+    "whatsapp": "https://wa.me/628157103051",
+    "instagram": "https://www.instagram.com/uvitsupriatna_/"
+  },
+  "translations": {
+    "id": {
+      "nav.about": "Tentang",
+      "nav.services": "Layanan",
+      "nav.portfolio": "Portofolio",
+      "nav.blog": "Artikel",
+      "nav.cta": "Hubungi Saya",
+      "hero.eyebrowName": "Halo, Saya Supriatna S.Tr.Kom., M.M",
+      "hero.role1": "Pemberdayaan UMKM",
+      "hero.role2": "Kemitraan & Bisnis",
+      "hero.title": "Bisnis<br>Konsultan",
+      "metric.years": "Tahun Pengalaman Profesional",
+      "metric.partners": "Kemitraan Klien Sukses",
+      "metric.projects": "Proyek Selesai & Terukur",
+      "metric.rating": "Skor Kepuasan Klien",
+      "about.eyebrow": "Tentang Saya",
+      "about.headline": "Profesional Program, Kemitraan & Pemberdayaan UMKM.",
+      "about.statement": "Seorang profesional di bidang program dan kemitraan dengan pengalaman lebih dari 12 tahun, mencakup lebih dari 8 tahun dalam program pemberdayaan UMKM di ekosistem badan usaha milik negara (BUMN) serta 5 tahun dalam operasional ritel dan industri makanan & minuman. Ia memiliki rekam jejak yang terbukti dalam mengelola program pengembangan UMKM berskala nasional, kemitraan lintas sektor (pemerintah, akademisi, komunitas, perusahaan rintisan, media), dan kepemimpinan operasional. Ia telah menerima berbagai penghargaan nasional atas kinerja dan dampak dari program-program yang dikelolanya. Memiliki keahlian dalam manajemen pemangku kepentingan, pelaksanaan program, dan pengawasan tim.",
+      "about.body": "Berpengalaman memimpin program pemberdayaan UMKM berskala nasional di ekosistem BUMN, membangun kemitraan lintas sektor (pemerintah, akademisi, komunitas, startup, dan media), serta mengoptimalkan operasional bisnis ritel dan F&B.",
+      "about.skillsTitle": "Strategi Program, Kemitraan & Dampak Nyata.",
+      "portfolio.eyebrow": "Portofolio Pilihan",
+      "portfolio.title": "Proyek yang Memberikan Dampak Nyata",
+      "portfolio.noPhoto": "Foto belum tersedia",
+      "portfolio.explore": "Lihat Studi Kasus",
+      "services.eyebrow": "Layanan Utama",
+      "services.title": "Solusi Strategis untuk Pertumbuhan Bisnis",
+      "partners.label": "Dipercaya Oleh Partner & Tim Inovatif Global",
+      "impact.eyebrow": "Mari Berkolaborasi",
+      "impact.title": "Mari Wujudkan Program & Pertumbuhan Bisnis yang Berdampak.",
+      "impact.desc": "Siap mendampingi program pemberdayaan UMKM, membangun kemitraan strategis lintas sektor, dan mengoptimalkan operasional bisnis Anda.",
+      "impact.cta": "Jadwalkan Diskusi",
+      "testi.eyebrow": "Testimoni Klien",
+      "testi.title": "Dipercaya tim ambisius di berbagai industri",
+      "testi.empty": "Testimoni belum tersedia.",
+      "faq.eyebrow": "Pertanyaan Umum",
+      "faq.title": "Ada pertanyaan sebelum bekerja sama?",
+      "faq.subtitle": "Transparansi alur kerja sama, pemetaan pemangku kepentingan, hingga pendampingan berkelanjutan agar kolaborasi berjalan optimal.",
+      "blog.eyebrow": "Artikel Terbaru",
+      "blog.title": "Wawasan Strategi & Pemberdayaan Bisnis",
+      "blog.empty": "Artikel belum tersedia.",
+      "blog.readMore": "Baca Selengkapnya",
+      "footer.title": "Siap Memulai Sesuatu yang Hebat?",
+      "footer.cta": "Diskusikan Proyek",
+      "footer.copy": "© 2026 Supriatna S.Tr.Kom., M.M."
+    },
+    "en": {
+      "nav.about": "About",
+      "nav.services": "Services",
+      "nav.portfolio": "Portfolio",
+      "nav.blog": "Blog",
+      "nav.cta": "Get In Touch",
+      "hero.eyebrowName": "Hello, I’m Supriatna S.Tr.Kom., M.M",
+      "hero.role1": "MSME Empowerment",
+      "hero.role2": "Business & Partnerships",
+      "hero.title": "Business<br>Consultant",
+      "metric.years": "Years of Experience",
+      "metric.partners": "Successful Client Partnerships",
+      "metric.projects": "Delivered Digital Projects",
+      "metric.rating": "Client Satisfaction Score",
+      "about.eyebrow": "About Me",
+      "about.headline": "Program, Partnership & MSME Empowerment Professional.",
+      "about.statement": "A program and partnership professional with over 12 years of experience, including more than 8 years in MSME empowerment programs within the State-Owned Enterprise (BUMN) ecosystem and 5 years in retail and food & beverage operations. Proven track record in managing nationwide MSME development programs, cross-sector partnerships (government, academia, communities, startups, and media), and operational leadership. Recipient of multiple national awards for program performance and impact, with strong expertise in stakeholder management, program execution, and team supervision.",
+      "about.body": "Experienced in leading nationwide MSME empowerment programs within the BUMN ecosystem, building cross-sector partnerships (government, academia, communities, startups, and media), and optimizing retail and F&B operations.",
+      "about.skillsTitle": "Strategic Programs, Partnerships & Measurable Impact.",
+      "portfolio.eyebrow": "My Portfolio",
+      "portfolio.title": "Projects That Delivered Real Impact",
+      "portfolio.noPhoto": "Photo not available yet",
+      "portfolio.explore": "Explore Project",
+      "services.eyebrow": "Core Services",
+      "services.title": "Strategic Solutions for Business Growth",
+      "partners.label": "Trusted By Global Partners",
+      "impact.eyebrow": "Let’s Collaborate",
+      "impact.title": "Let’s Build Impactful Programs & Sustainable Growth.",
+      "impact.desc": "Ready to drive MSME empowerment programs, build cross-sector partnerships, and optimize your business operations.",
+      "impact.cta": "Schedule A Discussion",
+      "testi.eyebrow": "Client Feedback",
+      "testi.title": "Trusted by ambitious teams worldwide",
+      "testi.empty": "Testimonials not available yet.",
+      "faq.eyebrow": "FAQ Questions",
+      "faq.title": "Got questions about working together?",
+      "faq.subtitle": "Transparent collaboration workflow, stakeholder alignment, and continuous follow-up support.",
+      "blog.eyebrow": "Latest Articles",
+      "blog.title": "Strategic & Business Empowerment Insights",
+      "blog.empty": "Articles not available yet.",
+      "blog.readMore": "Read Article",
+      "footer.title": "Ready To Start Something Great?",
+      "footer.cta": "Get In Touch",
+      "footer.copy": "© 2026 Supriatna S.Tr.Kom., M.M."
+    }
+  }
+}
