@@ -74,6 +74,13 @@
   <div id="dashboardView" class="admin-app" hidden>
     <header class="admin-topbar">
       <div class="topbar-left">
+        <button type="button" class="admin-menu-btn" id="adminMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="adminSidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
         <a href="index.html" class="topbar-brand">
           <span class="brand-mark">S</span>
           <div>
@@ -120,7 +127,20 @@
     </header>
 
     <div class="admin-layout">
-      <aside class="admin-sidebar" aria-label="Menu Admin">
+      <div class="admin-drawer-backdrop" id="adminDrawerBackdrop" aria-hidden="true"></div>
+      <aside class="admin-sidebar" id="adminSidebar" aria-label="Menu Admin">
+        <div class="sidebar-drawer-head">
+          <div class="topbar-brand">
+            <span class="brand-mark">S</span>
+            <strong>Menu Admin</strong>
+          </div>
+          <button type="button" class="sidebar-close-btn" id="adminMenuCloseBtn" aria-label="Tutup menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
         <button type="button" class="nav-tab is-active" data-tab="hero">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2"></rect>

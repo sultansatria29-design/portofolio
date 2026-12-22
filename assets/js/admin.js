@@ -1480,12 +1480,39 @@
     showToast("File site-content.json berhasil didownload.");
   };
 
+  // Mobile Side Navigation Reveal Drawer
+  const adminMenuBtn = document.getElementById("adminMenuBtn");
+  const adminMenuCloseBtn = document.getElementById("adminMenuCloseBtn");
+  const adminSidebar = document.getElementById("adminSidebar");
+  const adminDrawerBackdrop = document.getElementById("adminDrawerBackdrop");
+
+  const setAdminDrawerOpen = (isOpen) => {
+    adminSidebar?.classList.toggle("is-open", isOpen);
+    adminDrawerBackdrop?.classList.toggle("is-open", isOpen);
+    adminDrawerBackdrop?.setAttribute("aria-hidden", String(!isOpen));
+    adminMenuBtn?.setAttribute("aria-expanded", String(isOpen));
+  };
+
+  adminMenuBtn?.addEventListener("click", () => {
+    const isOpen = !adminSidebar?.classList.contains("is-open");
+    setAdminDrawerOpen(isOpen);
+  });
+
+  adminMenuCloseBtn?.addEventListener("click", () => setAdminDrawerOpen(false));
+  adminDrawerBackdrop?.addEventListener("click", () => setAdminDrawerOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && adminSidebar?.classList.contains("is-open")) {
+      setAdminDrawerOpen(false);
+    }
+  });
+
   // Navigation Tabs
   document.querySelectorAll(".nav-tab").forEach((tabBtn) => {
     tabBtn.addEventListener("click", () => {
       activeTab = tabBtn.dataset.tab;
       document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("is-active", b === tabBtn));
       renderActiveTab();
+      setAdminDrawerOpen(false);
     });
   });
 
